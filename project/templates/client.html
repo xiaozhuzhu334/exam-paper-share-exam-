@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>题库结构 - 客户端</title>
+</head>
+<body>
+    <h1>题库结构</h1>
+    <p>当前路径: {{ current_path or '根目录' }}</p>
+    <ul>
+        {% for item in items %}
+            <li>
+                {% if item.type == 'folder' %}
+                    📁 <a href="{{ url_for('client', path=item.path) }}">{{ item.name }}</a>
+                {% else %}
+                    📄 {{ item.name }} <a href="{{ url_for('download_file', filename=item.path) }}">下载</a>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+    <p><a href="/">返回首页</a></p>
+</body>
+</html>
